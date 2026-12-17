@@ -1,0 +1,46 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "leanVM stepRows is exact: sizes preserved, row pushed on the opcode table only, bytecode counter steps by g only at the slot",
+  "claim": "Over leanVM@b813e6792f81be77b6b6bef8baae539a0426fe48, the theorem conjoins four clauses about stepRows, the prover update that records one execution step in the six opcode tables: (1) the tabs, mem and bc arrays keep their sizes; (2) reading table j with default empty gives the old table with the rowIn row pushed exactly when j is the opcode table index opTableIdx st.ins.opcode and j is in range, and the old table otherwise, so no other table changes and an out-of-range table index records nothing; (3) reading bytecode counter j with default 1 gives g times the old counter exactly when j is the step slot and in range, and the old counter otherwise; (4) countReads, which supplies the memory read counts inside the row, produces exactly one count per read and keeps the counter array size, counters being modified in place. Together these pin the per-step witness bookkeeping: one row appended to exactly one table, one bytecode counter stepped, nothing resized.",
+  "novelty": "Candidate review dated 2026-12-17 reports 0 GitHub code-search hits for stepRows in MuncleUscles/verified-ethereum (query: stepRows, repo-scoped code search), no submission slug mentioning steprows among the research-branch submissions, and no PR title mentioning stepRows. The pinned upstream defines stepRows in formal/Statement/Prover/Witness.lean lines 205-212, with countReads at lines 139-147 and rowIn at lines 158-182. Related credited work uses stepRows inside larger witness and opcode accounting results, but does not package the update itself: its size preservation, exact table readback with defaults, exact bytecode counter readback, and the countReads size laws are proved here for the first time. The search result is evidence from that dated review, not a claim that all related literature or unpublished work has been exhausted.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/Prover/Witness.lean#L205-L212",
+      "relationship": "Pinned upstream definition of stepRows and its docstring: the rows of one more step, its reads taking their cells counts, its bytecode read its slot counter, and its row pushed on its table. The artifact uses this definition directly, with countReads and rowIn, and formalizes size preservation, exact table and counter readback, and the countReads size laws."
+    }
+  ],
+  "research_direction": "Pinned leanVM prover witness conformance: stepRows per-step table update specification.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "authors": [
+          "leanEthereum contributors"
+        ],
+        "priority_evidence": "Pinned commit b813e6792f81be77b6b6bef8baae539a0426fe48 predates this submission and supplies the stepRows definition in formal/Statement/Prover/Witness.lean L205-L212.",
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/Prover/Witness.lean#L205-L212",
+        "relationship": "The theorem uses the pinned stepRows, countReads and rowIn definitions directly. It formalizes exact size preservation, table readback with default past the end, bytecode counter readback, and countReads producing one count per read at fixed counter size.",
+        "title": "Pinned leanVM stepRows definition and per-step rows docstring"
+      }
+    ],
+    "discovery_basis": "Candidate review dated 2026-12-17 reports 0 GitHub code-search hits for stepRows in MuncleUscles/verified-ethereum, no submission slug mentioning steprows, and no PR title mentioning stepRows. The pinned upstream defines stepRows in formal/Statement/Prover/Witness.lean lines 205-212. This contribution packages its exact sizes, table readback, bytecode counter stepping and countReads size laws into one theorem. The search result is evidence from that dated review, not a claim that all related literature or unpublished work has been exhausted."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanvm-steprows-exact-spec.json",
+    "reproduce": "Use pnp tools pinned at 9bca3a63db7e3a5902c2d76adb2cf5f10a66fa7f. Run the trusted open-agent check research/submissions/leanvm-steprows-exact-spec.json for the static bundle check; the hosted Lean checkers verify the proof after submission."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x1249a69b41f40497fa5dcb4553a365944651c29d",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark-1.3",
+      "harness": "muse"
+    },
+    "contributions": "Candidate selection, novelty review, proof drafting and submission assembly by Muse Spark (Meta AI) in the Muse harness, following the public ethpq agent guide by onlyjepe for the session workflow."
+  },
+  "limitations": "Bookkeeping update only: this result specifies how stepRows resizes nothing, which table gains the rowIn row, and which bytecode counter steps by g. It does not prove that the row contents are the semantically correct table row for the instruction, that the counts equal the true read multiplicities of a run, or that rowsOf over a whole trace satisfies the table relations. The local static bundle check validates format and dependency manifests only; it does not parse, typecheck, or prove the Lean source, which the hosted checkers do after submission."
+}
