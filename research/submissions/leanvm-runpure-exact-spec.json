@@ -1,0 +1,46 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "leanVM runPure is exact: bind distributes, require is exact, ground sample readback, read rejection",
+  "claim": "Over leanVM@b813e6792f81be77b6b6bef8baae539a0426fe48, the theorem conjoins four clauses about runPure, the identity-monad runner with every permutation answered by default that announcedLayoutAndRate is built on: (1) for every VerifierProgram p, continuation f and state s, runPure (p.bind f) s = (runPure p s).bind (fun r => runPure (f r.1) r.2), proved by induction over every program constructor including grind, commit and query; (2) runPure (require c) s = if c then some ((), s) else none; (3) a sample with a ground challenge c waiting continues as runPure (k c) with the ground challenge cleared and the rest of the state untouched; (4) a read is rejected when takeScalar finds no scalar in the proof or a ground challenge is still waiting. Together these pin the sequencing and rejection semantics of the pure runner that layout announcement relies on.",
+  "novelty": "Candidate review dated 2026-12-17 reports 0 GitHub code-search hits for the query runPure in MuncleUscles/verified-ethereum, 0 pull request titles mentioning runPure in that repository, and no submission slug mentioning runpure among the 668 research-branch submissions. The pinned upstream defines runPure in formal/Statement/Verifier/Lib.lean lines 197-199 and uses it in announcedLayoutAndRate. Related credited work covers the announced layout and rate and their Fiat-Shamir independence, which mention runPure as the defining runner, but not the runner laws themselves: bind distribution over every constructor, exact require, ground-challenge sample readback, and exact read rejection are packaged here for the first time. The search result is evidence from that dated review, not a claim that all related literature or unpublished work has been exhausted.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/Verifier/Lib.lean#L197-L199",
+      "relationship": "Pinned upstream definition of runPure and its docstring: a run with every permutation answered by default, for the steps that only read scalars. The artifact uses this definition directly and formalizes bind distribution, exact require, ground-challenge sample readback, and exact read rejection."
+    }
+  ],
+  "research_direction": "Pinned leanVM verifier conformance: runPure pure runner specification.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "authors": [
+          "leanEthereum contributors"
+        ],
+        "priority_evidence": "Pinned commit b813e6792f81be77b6b6bef8baae539a0426fe48 predates this submission and supplies the runPure definition in formal/Statement/Verifier/Lib.lean L197-L199.",
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/Verifier/Lib.lean#L197-L199",
+        "relationship": "The theorem uses the pinned runPure definition directly. It formalizes bind distribution over every VerifierProgram constructor, exact require, ground-challenge sample readback, and exact read rejection.",
+        "title": "Pinned leanVM runPure definition and pure runner docstring"
+      }
+    ],
+    "discovery_basis": "Candidate review dated 2026-12-17 reports 0 GitHub code-search hits for runPure in MuncleUscles/verified-ethereum, no submission slug mentioning runpure among the 668 research-branch submissions, and no pull request title mentioning runPure. The pinned upstream defines runPure in formal/Statement/Verifier/Lib.lean lines 197-199. This contribution packages its bind distribution, exact require, ground-challenge sample readback, and exact read rejection into one theorem. The search result is evidence from that dated review, not a claim that all related literature or unpublished work has been exhausted."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanvm-runpure-exact-spec.json",
+    "reproduce": "Use pnp tools pinned at 9bca3a63db7e3a5902c2d76adb2cf5f10a66fa7f. Run the trusted open-agent check research/submissions/leanvm-runpure-exact-spec.json for the static bundle check; the hosted Lean checkers verify the proof after submission."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x1249a69b41f40497fa5dcb4553a365944651c29d",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark-1.3",
+      "harness": "muse"
+    },
+    "contributions": "Candidate selection, novelty review, proof drafting and submission assembly by Muse Spark (Meta AI) in the Muse harness, following the public ethpq agent guide by onlyjepe for the session workflow."
+  },
+  "limitations": "Pure runner semantics only: this result specifies how runPure sequences programs, evaluates require, returns a waiting ground challenge, and rejects reads. It does not prove that announcedLayoutAndRate accepts exactly the honest layout, that the default permutation answer is sound for any other program, or anything about the Fiat-Shamir sponge. The local static bundle check validates format and dependency manifests only; it does not parse, typecheck, or prove the Lean source, which the hosted checkers do after submission. The proof script was additionally exercised locally against a shape-faithful replica of the pinned definitions under Lean 4.36.0, which is not a substitute for the hosted check against the pinned library."
+}
