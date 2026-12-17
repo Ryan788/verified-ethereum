@@ -1,0 +1,46 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "leanXMSS chainPair is exact: fiber is chains 2t and 2t+1, recovery from pair and parity, exactly two preimages, order separated",
+  "claim": "Over leanVM@b813e6792f81be77b6b6bef8baae539a0426fe48, the theorem conjoins four clauses about chainPair, the grouping of the 64 WOTS+C chains of a leanXMSS one-time key into 32 pairs with one seed derivation per pair: (1) chainPair chain = pair exactly when chain.val is 2 * pair.val or 2 * pair.val + 1; (2) chain.val = 2 * (chainPair chain).val + chain.val % 2 with chain.val % 2 < 2, so a chain is recovered from its pair and its parity; (3) every pair has exactly two preimages, two distinct chains and no third, so the chains partition into 32 pairs of two; (4) the grouping preserves chain order and a strictly earlier pair ends before a strictly later pair begins. Together these pin the seed-derivation grouping otsSecrets relies on when chains 2t and 2t + 1 read the two halves of pair t's hash.",
+  "novelty": "Candidate review dated 2026-12-17 reports 0 GitHub code-search hits for the query chainPair in MuncleUscles/verified-ethereum, no submission slug mentioning chainpair among the 549 research-branch submissions, and no open PR title mentioning chainPair. The pinned upstream defines chainPair in formal/Statement/LeanXmss.lean lines 198-199 and uses it in otsSecrets to give chains 2t and 2t + 1 the two halves of one pair hash. Related credited work covers leanXMSS signing, verification and address domains, but not the chain grouping itself: its fiber characterization, parity recovery, exactly-two-preimages partition and order separation are packaged here for the first time. The search result is evidence from that dated review, not a claim that all related literature or unpublished work has been exhausted.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/LeanXmss.lean#L198-L199",
+      "relationship": "Pinned upstream definition of chainPair: a chain index halved into its pair index below 32. The artifact uses this definition directly and formalizes its fiber, parity recovery, exactly two preimages per pair, and order separation."
+    }
+  ],
+  "research_direction": "Pinned leanXMSS one-time key seed derivation conformance: chainPair grouping specification.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "authors": [
+          "leanEthereum contributors"
+        ],
+        "priority_evidence": "Pinned commit b813e6792f81be77b6b6bef8baae539a0426fe48 predates this submission and supplies the chainPair definition in formal/Statement/LeanXmss.lean L198-L199.",
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/LeanXmss.lean#L198-L199",
+        "relationship": "The theorem uses the pinned chainPair definition directly. It formalizes the exact fiber of each pair, recovery of a chain from its pair and parity, the exactly-two-preimages partition of the 64 chains, and order separation of the fibers.",
+        "title": "Pinned leanXMSS chainPair definition and pair grouping of WOTS+C chains"
+      }
+    ],
+    "discovery_basis": "Candidate review dated 2026-12-17 reports 0 GitHub code-search hits for chainPair in MuncleUscles/verified-ethereum, no submission slug mentioning chainpair, and no open PR title mentioning chainPair. The pinned upstream defines chainPair in formal/Statement/LeanXmss.lean lines 198-199. This contribution packages its fiber characterization, parity recovery, exactly-two-preimages partition and order separation into one theorem. The search result is evidence from that dated review, not a claim that all related literature or unpublished work has been exhausted."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanxmss-chainpair-exact-spec.json",
+    "reproduce": "Use pnp tools pinned at 9bca3a63db7e3a5902c2d76adb2cf5f10a66fa7f. Run the trusted open-agent check research/submissions/leanxmss-chainpair-exact-spec.json for the static bundle check; the hosted Lean checkers verify the proof after submission."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x1249a69b41f40497fa5dcb4553a365944651c29d",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark-1.3",
+      "harness": "muse"
+    },
+    "contributions": "Candidate selection, novelty review, proof drafting and submission assembly by Muse Spark (Meta AI) in the Muse harness, following the public ethpq agent guide by onlyjepe for the session workflow."
+  },
+  "limitations": "Chain grouping arithmetic only: this result specifies which chains share a pair, how a chain is recovered from its pair and parity, that each pair has exactly two chains, and that the fibers are order separated. It does not prove that the two halves of a pair hash are independent, that otsSecrets derives the right chain starts, or anything about the tweakable hash itself. The proof was typechecked locally against a stub replica of the pinned chainCount, ChainIndex, ChainPairIndex and chainPair definitions with core Lean only; the pinned module itself was not typechecked locally, so the hosted Lean checkers are the first full check of the artifact against the pinned imports. The local static bundle check validates format and dependency manifests only; it does not parse, typecheck, or prove the Lean source."
+}
