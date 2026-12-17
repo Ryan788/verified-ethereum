@@ -1,0 +1,46 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "leanVM QueriesIn is exact: monotone in the domain part, splits over intersections, preserved by sequencing, empty part forces a pure return",
+  "claim": "Over leanVM@b813e6792f81be77b6b6bef8baae539a0426fe48, the theorem conjoins four clauses about QueriesIn, the predicate that every hash query of a computation lies in a domain part P on every path: (1) monotonicity, widening P preserves QueriesIn; (2) QueriesIn P X and QueriesIn Q X together are equivalent to QueriesIn for the intersection part; (3) sequencing preserves QueriesIn when the first stage and every continuation query inside P; (4) a computation querying inside the empty part is a pure return. Together these pin how the static-swap argument may restrict key generation and signing to the honest part of the hash domain and compose such restrictions.",
+  "novelty": "GitHub code search for QueriesIn in MuncleUscles/verified-ethereum returned 0 hits on 2026-12-17, no research-branch submission slug mentions queriesin, and no open or closed PR title mentions QueriesIn. The pinned upstream defines QueriesIn in formal/common/Common/StaticSwap.lean lines 267-269 and uses it to restrict key generation and signing queries to the honest domain part in the static-swap success argument. Related credited work covers the eager sampling and static-swap distribution arguments, but not the structural laws of the query-domain predicate itself: monotonicity, intersection splitting, sequencing preservation, and the empty-part pure-return characterization are packaged here for the first time. The search result is evidence from that dated review, not a claim that all related literature or unpublished work has been exhausted.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/common/Common/StaticSwap.lean#L267-L269",
+      "relationship": "Pinned upstream definition of QueriesIn and its docstring: every query of the computation, on every path, lies in the domain part. The artifact uses this definition directly and formalizes monotonicity, intersection splitting, sequencing preservation, and the empty-part characterization."
+    }
+  ],
+  "research_direction": "Pinned leanVM hash-signature static-swap conformance: QueriesIn query-domain restriction specification.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "authors": [
+          "leanEthereum contributors"
+        ],
+        "priority_evidence": "Pinned commit b813e6792f81be77b6b6bef8baae539a0426fe48 predates this submission and supplies the QueriesIn definition in formal/common/Common/StaticSwap.lean L267-L269.",
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/common/Common/StaticSwap.lean#L267-L269",
+        "relationship": "The theorem uses the pinned QueriesIn definition directly. It formalizes monotonicity in the domain part, splitting over intersections, preservation under sequencing, and the empty part forcing a pure return.",
+        "title": "Pinned leanVM QueriesIn definition and query-domain docstring"
+      }
+    ],
+    "discovery_basis": "GitHub code search for QueriesIn in MuncleUscles/verified-ethereum returned 0 hits on 2026-12-17, no submission slug mentions queriesin, and no PR title mentions QueriesIn. The pinned upstream defines QueriesIn in formal/common/Common/StaticSwap.lean lines 267-269. This contribution packages its monotonicity, intersection, sequencing, and empty-part laws into one theorem. The search result is evidence from that dated review, not a claim that all related literature or unpublished work has been exhausted."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanvm-queriesin-exact-spec.json",
+    "reproduce": "Use pnp tools pinned at 9bca3a63db7e3a5902c2d76adb2cf5f10a66fa7f. Run the trusted open-agent check research/submissions/leanvm-queriesin-exact-spec.json for the static bundle check; the hosted Lean checkers verify the proof after submission."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x1249a69b41f40497fa5dcb4553a365944651c29d",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark-1.3",
+      "harness": "muse"
+    },
+    "contributions": "Candidate selection, novelty review, proof drafting and submission assembly by Muse Spark (Meta AI) in the Muse harness, following the public ethpq agent guide by onlyjepe for the session workflow."
+  },
+  "limitations": "Structural query-domain laws only: this result specifies how QueriesIn behaves under widening, intersecting, and sequencing domain restrictions, and what the empty restriction forces. It does not prove that any concrete key generation or signing computation satisfies QueriesIn for the honest part, nor anything about the static-swap distribution or success argument that consumes the predicate. The proof was typechecked locally against a stub replica of the OracleComp pure and query-bind structure with core Lean only; the pinned module itself was not typechecked locally, so the hosted Lean checkers are the first full check of the artifact against the pinned imports. The local static bundle check validates format and dependency manifests only; it does not parse, typecheck, or prove the Lean source."
+}
