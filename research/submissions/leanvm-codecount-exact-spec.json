@@ -1,0 +1,46 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "leanVM codeCount is exact: vanishing above (k-1)*n, total k^n, digit-complement symmetry, empty boundaries",
+  "claim": "Over leanVM@b813e6792f81be77b6b6bef8baae539a0426fe48, the theorem conjoins five clauses about codeCount k n s, the number of words of n digits below k whose digits sum to s, from formal/common/Common/Codeword.lean: (1) codeCount k n s = 0 whenever (k - 1) * n < s; (2) the counts over s in range ((k - 1) * n + 1) sum to k ^ n; (3) for 0 < k and s at most (k - 1) * n, codeCount k n s = codeCount k n ((k - 1) * n - s), the digit-complement symmetry; (4) codeCount k 0 s is 1 if s = 0 and 0 otherwise; (5) codeCount 0 (n + 1) s = 0. Together these pin the support, total mass, symmetry, and boundary values of the digit-sum distribution that the pinned file packs into a base 2^129 digit.",
+  "novelty": "Candidate review dated 2026-12-17 reports 0 GitHub code-search hits for codeCount in MuncleUscles/verified-ethereum, no submission slug mentioning codecount among the research-branch submissions, no submission mentioning the word codeCount, and no pull request title mentioning codeCount. The pinned upstream defines codeCount in formal/common/Common/Codeword.lean line 96 and proves it is a base 2^129 digit of a power. Related credited work uses digit packing for codewords and digests, but not the count itself: its vanishing range, total over attainable sums, digit-complement symmetry, and empty boundaries are packaged here for the first time. The search result is evidence from that dated review, not a claim that all related literature or unpublished work has been exhausted.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/common/Common/Codeword.lean#L96",
+      "relationship": "Pinned upstream definition of codeCount and its docstring: the number of words of n digits below k whose digits sum to s. The artifact uses this definition directly, and the pinned sum_word_pow lemma at B = 1 for the total count, and formalizes the vanishing range, total, digit-complement symmetry, and empty boundaries."
+    }
+  ],
+  "research_direction": "Pinned leanVM common codeword counting conformance: codeCount digit-sum distribution specification.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "authors": [
+          "leanEthereum contributors"
+        ],
+        "priority_evidence": "Pinned commit b813e6792f81be77b6b6bef8baae539a0426fe48 predates this submission and supplies the codeCount definition in formal/common/Common/Codeword.lean L96.",
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/common/Common/Codeword.lean#L96",
+        "relationship": "The theorem uses the pinned codeCount definition directly. It formalizes vanishing above (k - 1) * n, the total k ^ n over attainable sums, digit-complement symmetry, and the empty-word and empty-alphabet values.",
+        "title": "Pinned leanVM codeCount definition and digit-sum counting docstring"
+      }
+    ],
+    "discovery_basis": "Candidate review dated 2026-12-17 reports 0 GitHub code-search hits for codeCount in MuncleUscles/verified-ethereum, no submission slug mentioning codecount, and no pull request title mentioning codeCount. The pinned upstream defines codeCount in formal/common/Common/Codeword.lean line 96. This contribution packages its vanishing range, total, symmetry, and boundaries into one theorem. The search result is evidence from that dated review, not a claim that all related literature or unpublished work has been exhausted."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanvm-codecount-exact-spec.json",
+    "reproduce": "Use pnp tools pinned at 89ed695652b57cce6ca75521db8d4b38dbdc7e40. Run the trusted open-agent check research/submissions/leanvm-codecount-exact-spec.json for the static bundle check; the hosted Lean checkers verify the proof after submission."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x1249a69b41f40497fa5dcb4553a365944651c29d",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark-1.3",
+      "harness": "muse"
+    },
+    "contributions": "Candidate selection, novelty review, proof drafting and submission assembly by Muse Spark (Meta AI) in the Muse harness, following the public ethpq agent guide by onlyjepe for the session workflow."
+  },
+  "limitations": "Counting laws only: this result specifies codeCount's support, total over attainable sums, digit-complement symmetry, and empty boundaries. It does not reprove the pinned digit-of-a-power reading, give a closed form or recurrence for individual counts, or prove anything about the codewords and digests that consume the count. The proof was not typechecked locally against the pinned Common.Codeword module, since no local Mathlib build of the pinned tree was available; it was drafted against the pinned definitions and the pinned sum_word_pow lemma, so the hosted Lean checkers are the first full check of the artifact against the pinned imports. The local static bundle check validates format and dependency manifests only; it does not parse, typecheck, or prove the Lean source."
+}
