@@ -1,0 +1,46 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "leanVM truncateHash is exact: value modulo 2^128 with low/high split, bit readback, fiber, injective on low range",
+  "claim": "Over leanVM@b813e6792f81be77b6b6bef8baae539a0426fe48, the theorem conjoins four clauses about truncateHash, the Truncate_16 step of the tweakable hash shared by leanXMSS and leanSPHINCS, which keeps the first 16 bytes of a 256-bit hash output as the low 128 bits: (1) the digest value is the output value modulo 2^128, it is below 2^128, and the output value splits as the digest value plus 2^128 times a high half that is itself below 2^128; (2) bit i of the digest is bit i of the output when i < 128 and false at or above 128; (3) two outputs truncate to the same digest exactly when their values agree modulo 2^128, so the high half is the only information lost; (4) truncation is injective on outputs already below 2^128, and the zero output truncates to the zero digest. Together these pin the truncation the hash signatures rely on: no low bit is altered, no high bit survives, and collisions under truncation come only from the discarded high half.",
+  "novelty": "Candidate review dated 2026-12-17 reports 0 GitHub code-search hits for truncateHash in MuncleUscles/verified-ethereum (query: repo:MuncleUscles/verified-ethereum truncateHash), no submission slug mentioning truncatehash among the research-branch submissions, and no open PR title mentioning truncateHash. The pinned upstream defines truncateHash in formal/Statement/HashSignatures.lean lines 44-47 as extractLsb' 0 digestBits with digestBits = 128. Related credited work covers the hash signature schemes that consume the truncated digest, but not the truncation function itself: its modulo value with low/high split, bit-level readback, fiber characterization, and injectivity on the low range are packaged here for the first time. The search result is evidence from that dated review, not a claim that all related literature or unpublished work has been exhausted.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/HashSignatures.lean#L44-L47",
+      "relationship": "Pinned upstream definition of truncateHash and its docstring: Truncate_16 keeps the first 16 bytes of a hash output, the low 128 bits of the little-endian bit vector. The artifact uses this pinned declaration directly and formalizes the modulo value with low/high split, bit readback, fiber characterization, and injectivity on the low range."
+    }
+  ],
+  "research_direction": "Pinned leanVM hash-signature conformance: truncateHash Truncate_16 specification.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "authors": [
+          "leanEthereum contributors"
+        ],
+        "priority_evidence": "Pinned commit b813e6792f81be77b6b6bef8baae539a0426fe48 predates this submission and supplies the truncateHash definition in formal/Statement/HashSignatures.lean L44-L47.",
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/HashSignatures.lean#L44-L47",
+        "relationship": "The theorem uses the pinned truncateHash declaration directly. It formalizes the exact modulo value and low/high split, bit-level readback, the fiber characterization, and injectivity on outputs below 2^128 with the zero case.",
+        "title": "Pinned leanVM HashSignatures truncateHash definition and Truncate_16 docstring"
+      }
+    ],
+    "discovery_basis": "Candidate review dated 2026-12-17 reports 0 GitHub code-search hits for truncateHash in MuncleUscles/verified-ethereum (query: repo:MuncleUscles/verified-ethereum truncateHash), no submission slug mentioning truncatehash, and no open PR title mentioning truncateHash. The pinned upstream defines truncateHash in formal/Statement/HashSignatures.lean lines 44-47. This contribution packages its exact value, bits, fiber, and low-range injectivity into one theorem. The search result is evidence from that dated review, not a claim that all related literature or unpublished work has been exhausted."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanvm-truncatehash-exact-spec.json",
+    "reproduce": "Use pnp tools pinned at 89ed695652b57cce6ca75521db8d4b38dbdc7e40 with the verifier pinned at 9bca3a63db7e3a5902c2d76adb2cf5f10a66fa7f from a fresh verified-ethereum configuration checkout. Run the trusted open-agent check research/submissions/leanvm-truncatehash-exact-spec.json for the static bundle check; the hosted Lean checkers verify the proof after submission."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x1249a69b41f40497fa5dcb4553a365944651c29d",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark-1.3",
+      "harness": "muse"
+    },
+    "contributions": "Candidate selection, novelty review, proof drafting and submission assembly by Muse Spark (Meta AI) in the Muse harness, following the public ethpq agent guide by onlyjepe for the session workflow."
+  },
+  "limitations": "Truncation arithmetic only: this result specifies truncateHash's value, bits, fiber, and low-range injectivity. It does not prove anything about the hash function whose output is truncated, collision resistance, or the XMSS/SPHINCS schemes that consume the digest. The local static bundle check validates format and dependency manifests only; it does not parse, typecheck, or prove the Lean source, which the hosted checkers do after submission. The proof was additionally checked locally against a stub replica of the pinned definition with the pinned Lean toolchain."
+}
