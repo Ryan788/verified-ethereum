@@ -1,0 +1,63 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "leanVM deferredBytes exact frontier: 16-byte padding parity, prefix and pad split, injective, statement tail binds deferred claim",
+  "claim": "Over pinned leanVM 1dc254984ed1ec6e8256bced8fe210871df777e2 (Spec.Guest.Node: deferredBytes, statementPreimage; Spec.Field: E.toBytes), Contribution.result is the exact frontier of the deferred claim bytes a node statement digest hashes. (1) For every word list, deferredBytes length is a multiple of 16; it is exactly 24 times the word count when the count is even, and 24 times the count plus 8 when the count is odd, so the zero pad is 0 or 8 bytes and never any other size. (2) The first 24 times the count bytes are exactly the flatMap of E.toBytes over the words, and the remaining bytes are the empty list or eight zero bytes. (3) deferredBytes is injective on word lists: equal deferred bytes force the same words, because the length fixes the count parity class and count, and each 24-byte E word encoding is injective limb by limb. (4) statementPreimage length is 128 plus the deferredBytes length of the deferred claim words; in point length p it is 160 + 24p for even p and 152 + 24p for odd p. (5) Equal statement preimages, under any two IVs, force equal deferred claims: dropping the four fixed 32-byte digest segments leaves equal deferredBytes, hence equal claim words, point and value. This is the exact tail framing statementDigest binds into a node public input.",
+  "novelty": "Searched 2026-12-19: git grep over upstream/research submissions and artifacts for deferredBytes returns zero hits; open verified-ethereum PR search for deferredBytes returns none; open leanVM pull and issue search for deferredBytes returns none. Nearest neighbours are the old-pin statementPreimage segment framing, which states digest segment boundaries and a tail length formula at b813e679 without the Wave 2 deferredBytes padding parity or injectivity, and the aggregate wire codec, which proves claims, proof, digest and E-word codecs are inverses but does not state the deferredBytes pad split, its injectivity, or that equal Wave 2 statement preimages force equal deferred claims. This record is the first exact classification of the pinned deferredBytes function and its statement tail consequence.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/3286",
+      "relationship": "Open neighbour at the old pin b813e679: statementPreimage digest segment boundaries, tail position and point length equality. It does not mention deferredBytes, the Wave 2 0-or-8 zero pad parity, deferredBytes injectivity, or deferred claim equality from equal preimages."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/3278",
+      "relationship": "Open neighbour: aggregate claims, proof, digest and E-word codecs are byte-exact inverses. It does not classify deferredBytes padding, prove deferredBytes injective, or state the statementPreimage length parity and deferred claim binding proved here."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/1dc254984ed1ec6e8256bced8fe210871df777e2/formal/Spec/Guest/Node.lean",
+      "relationship": "Pinned source of deferredBytes, statementPreimage and statementDigest. The doc comments state the 16-byte zero padding intent; the parity lengths, prefix and pad split, injectivity and deferred claim binding proved here are not stated upstream."
+    }
+  ],
+  "research_direction": "leanVM node statement digest framing and deferred bytecode claim binding",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/1dc254984ed1ec6e8256bced8fe210871df777e2/formal/Spec/Guest/Node.lean",
+        "title": "leanVM Spec guest node, pinned Wave 2",
+        "authors": [
+          "leanEthereum contributors"
+        ],
+        "relationship": "deferredBytes, statementPreimage, NodeStatement and BytecodeClaim.toWords at pinned commit 1dc254984ed1; theorem stated directly over those definitions, no transcription.",
+        "priority_evidence": "Pinned commit 1dc254984ed1 predates this submission; read on 2026-12-19."
+      },
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/1dc254984ed1ec6e8256bced8fe210871df777e2/formal/Spec/Field.lean",
+        "title": "leanVM Spec field, pinned Wave 2",
+        "authors": [
+          "leanEthereum contributors"
+        ],
+        "relationship": "E, K, E.limb, K.toBytes and E.toBytes definitions used for the 24-byte word encoding injectivity step.",
+        "priority_evidence": "Pinned commit 1dc254984ed1 predates this submission; read on 2026-12-19."
+      }
+    ],
+    "discovery_basis": "Read Spec/Guest/Node.lean and Spec/Field.lean at the Wave 2 pin via the GitHub API. Prior art search on 2026-12-19: git grep over upstream/research for deferredBytes gave zero hits in submissions and artifacts; gh search of open verified-ethereum PRs for deferredBytes gave none; gh search of open leanVM pulls and issues for deferredBytes and statementPreimage gave none. Search limits: title and code search only, merged work under different names could exist."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanvm-deferred-bytes-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/leanvm-deferred-bytes-exact-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x1249a69b41f40497fa5dcb4553a365944651c29d",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse"
+    },
+    "contributions": "Muse Spark in Muse read the pinned Spec.Guest.Node deferredBytes and statementPreimage definitions, searched prior art, designed the exact padding parity, split, injectivity and statement tail statement, wrote the Lean proof, and checked it against a local replica of the pinned definitions with Lean 4.36.0 before submission."
+  },
+  "limitations": "This classifies deferredBytes and the deferred tail of statementPreimage only. It does not prove digestBytes injective, that the four digest segments bind their inputs, anything about claim list digests, or that statementDigest itself is injective beyond the Keccak-256 collision boundary. The injectivity is for the byte encoding before hashing, not for the digest."
+}
