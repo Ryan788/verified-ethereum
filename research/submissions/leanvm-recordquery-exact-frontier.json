@@ -1,0 +1,63 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "leanVM recordQuery exact frontier: recording is value-transparent and cost-preserving, transcript is a side channel (formal)",
+  "claim": "At leanVM@1dc254984ed1, RecordQueryExact.result pins the exact frontier of Rpm.recordQuery in Security.Probability, with no custom definitions in the statement. For every computation c in the random-permutation model, every initial log and every continuation f, recording c and continuing from its value alone equals c >>= f exactly, so recording changes neither the value nor the queries asked. The recorded computation satisfies QueryCostAtMost permutationCallCost Q exactly when c does, at every initial log and every budget Q, so the budget in LeanVM.KnowledgeSoundness charges the adversary and not the recording. Projecting LeanVM.knowledgeSoundnessExperiment to program, input, proof and verdict equals running the adversary unrecorded and then LeanVM.leanVmVerifier over Rpm.queryPermutation, and the two computations have the same Rpm.Pr distribution under Rpm.run for every event, so the transcript is a pure side channel of the experiment. A concrete computation asking one forward permutation query and then a coin of 3 records exactly its two query-answer pairs, oldest first. The cost function is sharp at both values: one forward permutation query satisfies the budget 1 and not the budget 0, and a coin query of any size satisfies the budget 0.",
+  "novelty": "Novelty search on 2026-12-19: 0 hits for recordQuery in 604 open MuncleUscles/verified-ethereum PR titles and branch names, and 0 merged research submissions or artifacts mentioning recordQuery. Nearby work is distinct: open PR 3397 proves the composition law of Rpm.Free.interp for arbitrary answer functions and does not mention recordQuery; open PR 3343 covers the uniform, fresh-state and lazy-permutation probability frontier; open PR 2070 characterizes permutationQueries on a transcript that is already recorded; the merged extractor-input exact fiber proves the extractor depends on a transcript only through permutationQueries. None states that recording itself is value-transparent, that it preserves QueryCostAtMost permutationCallCost at every initial log, or that the knowledge-soundness experiment projected away from its transcript is the unrecorded adversary followed by the verifier with the same Rpm.Pr distribution. Those three facts, the concrete two-query recorded log, and the sharpness of the cost at one and at zero are the new content.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/1dc254984ed1ec6e8256bced8fe210871df777e2/formal/Security/Probability.lean#L120-L130",
+      "relationship": "Pinned Rpm.Log, Rpm.recordQuery and Rpm.permutationCallCost definitions imported by the artifact. The theorem states value transparency and exact cost preservation for this recording oracle."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/1dc254984ed1ec6e8256bced8fe210871df777e2/formal/Security/Probability.lean#L52-L62",
+      "relationship": "Pinned Rpm.Free.QueryCostAtMost worst-case query budget. The cost clause is an exact equivalence for this predicate at every initial log, not a one-sided bound."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/1dc254984ed1ec6e8256bced8fe210871df777e2/formal/Security/LeanVmSoundness.lean#L40-L53",
+      "relationship": "Pinned LeanVM.ExperimentOutcome and LeanVM.knowledgeSoundnessExperiment, which runs the adversary through recordQuery. The projection clause identifies the experiment away from its transcript with the unrecorded adversary and verifier."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/1dc254984ed1ec6e8256bced8fe210871df777e2/formal/Security/LeanVmSoundness.lean#L92-L104",
+      "relationship": "Pinned LeanVM.knowledgeSoundnessBound and LeanVM.KnowledgeSoundness, whose adversary budget is QueryCostAtMost permutationCallCost Q. Cost preservation shows recording does not consume that budget."
+    }
+  ],
+  "research_direction": "leanVM Wave 2 Security bug-hunting: random-permutation model recording oracle exact frontier",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/1dc254984ed1ec6e8256bced8fe210871df777e2/formal/Security/Probability.lean#L120-L130",
+        "title": "Rpm.Log, Rpm.recordQuery and Rpm.permutationCallCost",
+        "authors": [
+          "leanEthereum contributors"
+        ],
+        "relationship": "Pinned recording oracle whose exact frontier is proved.",
+        "priority_evidence": "Pinned commit 1dc254984ed1 predates this submission."
+      },
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/1dc254984ed1ec6e8256bced8fe210871df777e2/formal/Security/LeanVmSoundness.lean#L40-L53",
+        "title": "LeanVM.knowledgeSoundnessExperiment",
+        "authors": [
+          "leanEthereum contributors"
+        ],
+        "relationship": "Pinned experiment that records the adversary transcript; its projection is identified with the unrecorded adversary and verifier.",
+        "priority_evidence": "Pinned commit 1dc254984ed1 predates this submission."
+      }
+    ],
+    "discovery_basis": "Read the pinned Security.Probability and Security.LeanVmSoundness at leanVM@1dc254984ed1, including Free, QueryCostAtMost, Pr, Log, recordQuery, permutationCallCost, lazyPermutation, run and knowledgeSoundnessExperiment. Searched 604 open verified-ethereum PR titles and branch names and the merged research submissions and artifacts for recordQuery with zero hits, and checked the nearby interp composition, uniform and lazy-permutation, permutationQueries and extractor-input results for overlap. Compiled the artifact source against the pinned Security.LeanVmSoundness module with Lean 4.36.0; axioms are propext, Classical.choice and Quot.sound."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanvm-recordquery-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/leanvm-recordquery-exact-frontier.json --lean against leanVM@1dc254984ed1 (import Security.LeanVmSoundness)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x1249a69b41f40497fa5dcb4553a365944651c29d",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Located the uncovered recordQuery frontier in the pinned Security.Probability, checked novelty against open PRs and merged submissions, and drafted the exact value-transparency, cost-preservation and experiment-projection proof with Muse Spark (Meta AI) assistance in the Muse harness."
+  },
+  "limitations": "This is an exact frontier for the recording oracle and the experiment projection, not a soundness claim and not a defect claim. It does not characterize permutationQueries on a recorded transcript, which open PR 2070 covers, and it does not reprove the interp composition law of open PR 3397 or the lazy-permutation probability frontier of open PR 3343. The distribution clause is equality of Rpm.Pr for the projected experiment and the unrecorded adversary with verifier; it says nothing about the joint distribution of the transcript with the outcome beyond the concrete two-query recorded log."
+}
