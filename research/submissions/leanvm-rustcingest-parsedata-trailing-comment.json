@@ -1,0 +1,71 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "leanVM RustcIngest parseData rejects a trailing comment on a data directive: .long 1 # 0x1 is bad number, .long 1 ingests 01 00 00 00 (formal)",
+  "claim": "At leanVM@ce9d18fe2679, Ingest.dataItems collects a data label body as the lines after the label up to its .size line, trimming only line ends, Ingest.ingestScheme calls Ingest.parseData on the body collected for every referenced data label and uses the result as that label rodata contents, and Ingest.dataItemsOf emits those contents as byteArray directives in the generated program. Function lines get comment handling: Ingest.cleanLines strips Arch.comment, # on x86-64, from every line before parsing. The data path has no counterpart: ingestScheme passes only arch.dataSize to parseData, and parseData takes the whole remainder of a body line as the directive argument with no comment stripping. LLVM spells a four byte constant with a trailing comment, .long 1 # 0x1, the form clang emits for a rodata integer array. The theorem asserts the caller precondition dataSize \".long\" = some 4, the x86-64 table value, and that Ingest.stripComment \"#\" sends the witness line to \".long 1 \", the form cleanLines would parse. parseData instead reads the argument as \"1 # 0x1\", whose front character is a digit, so the word arm falls through to the number parse and String.toInt? fails on the comment text: the body ingests as Except.error \".Ltable: bad number 1 # 0x1\", so a referenced rodata item containing that line fails the whole scheme ingestion at the IO.ofExcept in ingestScheme. The plain contrast body .long 1 ingests as Except.ok #[Datum.bytes #[1, 0, 0, 0]] and the theorem proves the two bodies differ, so the rejection is the trailing comment, not the directive or the value. GNU as assembles .long 1 # 0x1 to 01 00 00 00. A fix would strip the architecture comment in the data path as cleanLines does for function lines, taking care not to strip a # inside a quoted .ascii literal.",
+  "novelty": "Checked 2026-12-26 against fresh research 06371a1ae4d9 with 1263 submissions: the slug is absent, no submission states a trailing comment or comment stripping root in parseData, the credited parseData family in research is the ascii tab literal, the ascii literal list collapse and the unescaped quote, and the open parseData PRs are the .zero fill operand rejection, leading-zero data numerals read as decimal, and a comma-separated .byte list rejection. The ascii roots are quoted literal handling, the zero-fill root is an operand separator in the .zero arm, the leading-zero root is numeral base and the byte-list root is a value separator. This root is different: comment handling exists for function lines through Arch.comment and cleanLines but the data path never strips the comment, so the standard LLVM trailing comment form on a numeric data directive reaches the number parser whole and is rejected instead of ingesting the constant bytes.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/ce9d18fe2679781bd3e575182234dc4372b176ea/formal/Bridge/RustcIngest/Core.lean#L237-L272",
+      "relationship": "Pinned Ingest.parseData: each body line is split into a directive and the whole remainder as argument with no comment stripping, and the word arm number parse applies String.toInt? to that remainder."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/ce9d18fe2679781bd3e575182234dc4372b176ea/formal/Bridge/RustcIngest/Core.lean#L164-L181",
+      "relationship": "Pinned Ingest.dataItems: a data label body is the lines after the label up to its .size line with only line ends trimmed, so a trailing comment reaches parseData unchanged."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/ce9d18fe2679781bd3e575182234dc4372b176ea/formal/Bridge/RustcIngest/Core.lean#L412-L420",
+      "relationship": "Pinned Ingest.cleanLines: function lines are stripped of Arch.comment before parsing, the comment handling the data path lacks."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/ce9d18fe2679781bd3e575182234dc4372b176ea/formal/Bridge/RustcIngest/Core.lean#L571-L585",
+      "relationship": "Downstream Ingest.ingestScheme: parseData is applied with arch.dataSize to every referenced data label and an error there fails the scheme ingestion."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/ce9d18fe2679781bd3e575182234dc4372b176ea/formal/Bridge/RustcIngest/X64.lean#L28-L44",
+      "relationship": "Pinned x86-64 architecture table: comment is # and dataSize gives .long the size 4 asserted in the theorem."
+    }
+  ],
+  "research_direction": "leanVM RustcIngest bug-hunting: data directive parsing and rodata byte fidelity",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/ce9d18fe2679781bd3e575182234dc4372b176ea/formal/Bridge/RustcIngest/Core.lean#L237-L272",
+        "title": "Ingest.parseData",
+        "authors": [
+          "leanEthereum contributors"
+        ],
+        "relationship": "Pinned data directive parser whose argument is the whole line remainder with no comment stripping.",
+        "priority_evidence": "Pinned commit ce9d18fe2679 predates this submission."
+      },
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/ce9d18fe2679781bd3e575182234dc4372b176ea/formal/Bridge/RustcIngest/Core.lean#L412-L420",
+        "title": "Ingest.cleanLines comment stripping",
+        "authors": [
+          "leanEthereum contributors"
+        ],
+        "relationship": "Function lines strip Arch.comment before parsing; the data path has no counterpart.",
+        "priority_evidence": "Pinned commit ce9d18fe2679 predates this submission."
+      }
+    ],
+    "discovery_basis": "Read the pinned Ingest.parseData at leanVM@ce9d18fe2679 against Ingest.cleanLines: function lines pass through stripComment arch.comment, while dataItems bodies reach parseData with only line ends trimmed and parseData receives no comment marker, only arch.dataSize. Checked the assembler and LLVM spelling locally: clang emits .long 1 # 0x1 for a constant int array and GNU as 2.42 assembles it to 01 00 00 00. Checked novelty on 2026-12-26 against fresh research as recorded in the novelty field. Compiled locally with Lean 4.36.0 against Bridge.RustcIngest.Core rebuilt from the pinned source, axioms propext, Classical.choice and Quot.sound only, no sorry, no cbv and no native_decide; printed bundle declarations reference only String.splitOnAux.eq_1 among generated equation lemmas: the word arm is characterized manually with a show of the label condition and toInt? match and equation rewrites, so no Ingest.parseData match equation, HAdd equation or BEq equation appears in any printed declaration."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanvm-rustcingest-parsedata-trailing-comment.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/leanvm-rustcingest-parsedata-trailing-comment.json --lean against leanVM@ce9d18fe2679 (import Bridge.RustcIngest.Core). The asserted dataSize value, the stripComment fact, the comment body, the plain contrast body and both parseData results are visible in the theorem statement; GNU as assembles the comment body to 01 00 00 00."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x1249a69b41f40497fA5DcB4553A365944651c29D",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse"
+    },
+    "contributions": "Muse Spark in Muse read the pinned Ingest.parseData word arm against the cleanLines comment stripping and its dataItems, ingestScheme and dataItemsOf downstream chain, noted parseData receives arch.dataSize but no comment marker, verified with clang and GNU as that .long 1 # 0x1 is the LLVM spelling and assembles to 01 00 00 00 while the plain form gives the same bytes, checked novelty against fresh research on 2026-12-26, proved the concrete comment body errors and the plain body ingests by computing the tab replacement through a character map model and the space and hash splits through fuel-bounded mirrors of splitOnAux, and compiled the kernel checked proof with no cbv and no native_decide locally against the pinned source with Lean 4.36.0, axioms clean, before submission."
+  },
+  "limitations": "The theorem proves the ingest results for one concrete trailing comment body and its plain contrast, with the x86-64 dataSize value for .long and the # stripComment fact asserted in the statement; it does not characterize every comment placement, and the aarch64 // marker analog is not proved. The pinned committed rustc assembly data lines are comment-free, so current ingestion never reaches this form; the defect proved here is that the standard LLVM trailing comment spelling in a referenced rodata item fails ingestion instead of giving the constant bytes. No claim is made that a currently referenced rodata item contains a trailing comment."
+}
